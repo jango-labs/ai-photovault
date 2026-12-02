@@ -75,6 +75,23 @@ Photographs are only ever sent to Ollama on this computer or to a host you list 
 - AI description prompts are tuned for **landscape and wildlife photography**; other genres work but descriptions may be less precise.
 - **JPEG only**: the importer reads `.jpg`/`.jpeg` exports. RAW, PNG, TIFF and HEIC files are skipped (and reported as skipped); export JPEGs first.
 
+## How AI is used
+
+| Concern | Approach |
+|---|---|
+| Where AI is used | Optional image descriptions and meaning-based (embedding) search through Ollama |
+| Where deterministic code is used | Import, EXIF/IPTC parsing, SHA-256 and perceptual duplicate detection, measured sharpness/exposure/colour, the 256-dimension visual fingerprint, curator ranking and series suppression |
+| Local vs cloud | Local by default; photographs go only to Ollama on this computer or to hosts you explicitly allow. Hosted AI adapters exist in the source but are not wired in |
+| Human control | The AI Curator only advises; it never edits, deletes or publishes |
+
+## Development approach
+
+I defined the product — a private, read-only photography library with honest search and curation — set its privacy rules, made the architecture decisions and tested it against my own photography workflow. The code was produced through **AI-assisted development** (Anthropic's Claude Code) under my direction and review, with automated tests and CI on every push.
+
+## Related projects
+
+Part of [Jango Labs](https://github.com/jango-labs).
+
 ## Development
 
 ```bash
