@@ -24,8 +24,9 @@ const PATTERNS = [
   ['SMB/NAS URL', /\bsmb:\/\/[^\s'"]+/i],
   ['email address', /(?<![A-Za-z0-9._%+-])(?!(?:support|noreply)@github\.com)\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|example\.(?:com|org|test)|anthropic\.com|photos\.example)[A-Za-z0-9.-]+\.[a-z]{2,}\b/i],
 ];
-// Words that must never appear in the public tree (project-private names). Extend locally: PHOTOVAULT_SCAN_EXTRA="word1,word2".
-const WORDS = ['jangounwalla', 'jangoinsta', 'jangophoto', 'com.jango', 'personalaihub', 'personal-ai-hub', 'second brain', 'unissant', 'backups-mac-mini', 'fedintel', ...(process.env.PHOTOVAULT_SCAN_EXTRA ?? '').split(',').filter(Boolean)];
+// Words that must never appear in the public tree (project-private names) are supplied at run time via
+// PHOTOVAULT_SCAN_EXTRA="word1,word2" (CI reads a repository secret) so the list itself is not published.
+const WORDS = [...(process.env.PHOTOVAULT_SCAN_EXTRA ?? '').split(',').filter(Boolean)];
 const WORD_ALLOWED_FILES = /^(scripts\/scan-secrets\.mjs|\.github\/.*)$/;
 const SKIP = /^(package-lock\.json|node_modules\/|.*\.(png|ico|woff2?)$)/;
 const IMAGE = /\.(jpe?g|png|webp|tiff?|heic|avif)$/i;
