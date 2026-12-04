@@ -24,8 +24,10 @@ const PATTERNS = [
   ['SMB/NAS URL', /\bsmb:\/\/[^\s'"]+/i],
   ['email address', /(?<![A-Za-z0-9._%+-])(?!(?:support|noreply)@github\.com)\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|example\.(?:com|org|test)|anthropic\.com|photos\.example)[A-Za-z0-9.-]+\.[a-z]{2,}\b/i],
 ];
-// Words that must never appear in the public tree (project-private names). Extend locally: PHOTOVAULT_SCAN_EXTRA="word1,word2".
-const WORDS = ['jangounwalla', 'jangoinsta', 'jangophoto', 'com.jango', 'personalaihub', 'personal-ai-hub', 'second brain', 'unissant', 'backups-mac-mini', 'fedintel', ...(process.env.PHOTOVAULT_SCAN_EXTRA ?? '').split(',').filter(Boolean)];
+// Words that must never appear in the public tree (project-private names) are supplied at run time via
+// PHOTOVAULT_SCAN_EXTRA="word1,word2" (CI reads a repository secret) so the list itself is not published.
+const WORDS = (process.env.PHOTOVAULT_SCAN_EXTRA ?? '').split(',').map((w) => w.trim().toLowerCase()).filter(Boolean);
+// Hits are reported by position only ("private word #2"), never by the word itself, so CI logs cannot leak the list.
 const WORD_ALLOWED_FILES = /^(scripts\/scan-secrets\.mjs|\.github\/.*)$/;
 const SKIP = /^(package-lock\.json|node_modules\/|.*\.(png|ico|woff2?)$)/;
 const IMAGE = /\.(jpe?g|png|webp|tiff?|heic|avif)$/i;
@@ -39,7 +41,7 @@ const TEST_SKIPS = new Set(['private IPv4', 'email address', 'absolute home path
 function scanText(label, file, text) {
   text.split('\n').forEach((line, i) => {
     for (const [name, re] of PATTERNS) if (!(TEST_FILE.test(file) && TEST_SKIPS.has(name)) && re.test(line)) hits.push(`${label}${file}:${i + 1}  ${name}`);
-    if (!WORD_ALLOWED_FILES.test(file)) { const low = line.toLowerCase(); for (const w of WORDS) if (low.includes(w)) hits.push(`${label}${file}:${i + 1}  forbidden word "${w}"`); }
+    if (!WORD_ALLOWED_FILES.test(file)) { const low = line.toLowerCase(); WORDS.forEach((w, n) => { if (low.includes(w)) hits.push(`${label}${file}:${i + 1}  private word #${n + 1}`); }); }
   });
 }
 // an EXIF block ("Exif\0\0" in APP1) means camera/location metadata may be present

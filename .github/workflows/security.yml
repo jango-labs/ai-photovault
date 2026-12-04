@@ -14,6 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: node scripts/scan-secrets.mjs --history
+        env:
+          # Optional comma-separated private word list; secret values are masked in logs.
+          PHOTOVAULT_SCAN_EXTRA: ${{ secrets.PRIVATE_SCAN_WORDS }}
   audit:
     runs-on: ubuntu-latest
     steps:
