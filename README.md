@@ -2,7 +2,20 @@
 
 An open-source, **private, self-hosted** photography library with semantic image search, intelligent curation and photographer-focused workflows. It runs on your own computer, reads your exported photographs **read-only**, and keeps everything (including any AI processing) local unless you explicitly decide otherwise.
 
-> Status: **1.0.0 release candidate 2.** Verified on macOS (native PostgreSQL) and, in GitHub Actions on Ubuntu, the Docker Compose stack and the native install. Windows is written and reviewed but **not yet verified** on a real machine (see [Known limitations](#known-limitations)).
+> **In daily use** by its author · **public release 1.0.0 (stable)** · see [Maturity](#maturity) for platforms and validation.
+
+## Maturity
+
+| Aspect | Assessment |
+|---|---|
+| **Operational maturity** | **Operational, in daily use.** The API, worker and PostgreSQL run continuously on the author's Mac (uninterrupted since 2026-11-12 at assessment), with scheduled database and configuration backups and restore drills. |
+| **Public edition** | **Full application** with a generated sample library (no real photographs). |
+| **Public release** | **1.0.0, stable** (after 1.0.0-rc.1 and rc.2). |
+| **Supported platforms** | macOS with native PostgreSQL 17 + pgvector (verified; operational platform) and Linux (Docker Compose stack and native install, verified in CI). Windows: scripts are provided but not verified, so Windows is not supported in 1.0.0. |
+| **Validation** | 2026-12-04, fresh clone on macOS: `npm ci`, lint, type-check, 530/530 unit and web tests. CI on every pull request: database tests against PostgreSQL 17 + pgvector, and the full Docker Compose stack. |
+| **Known limits** | Single owner. Hosted AI adapters exist in the source but are not wired in. |
+
+Operational maturity describes the author's own installation; public release maturity describes this repository.
 
 ## See it
 

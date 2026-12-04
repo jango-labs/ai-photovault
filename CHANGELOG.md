@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
 
+## [1.0.0] — Stable
+
+- First stable release. No functional changes since 1.0.0-rc.2.
+- Security scan: the private word list is read from a repository secret, and hits are reported by position only so logs cannot reveal it.
+- README: how AI is used, development approach, related projects, maturity.
+- Declared package versions aligned with the release version; grouped dependency updates; Docker base image stays on Node 24 LTS.
+- Repository rulesets: pull requests and passing CI + security checks are required on `main`; release tags are protected.
+
 ## [1.0.0-rc.2]
 
 ### Fixed
