@@ -136,3 +136,8 @@ Your photographs are never touched. Delete the project folder (and `.env`, which
 | Import finds nothing | Only `.jpg`/`.jpeg` files up to 8 folders deep are read; check `PHOTOVAULT_PHOTOS_DIR` and that the folder is shared with Docker. |
 | Semantic search says “not available” | Ollama is not running or the models are not pulled (see above). Full-text search still works. |
 | Browser shows “421 Misdirected” | You opened it by a hostname other than `127.0.0.1`/`localhost`; see `PHOTOVAULT_ALLOWED_HOSTS` in [CONFIGURATION.md](CONFIGURATION.md). |
+
+## Validated installation
+
+- **Platforms:** macOS with native PostgreSQL 17 + pgvector (verified; operational platform) and Linux (Docker Compose stack and native install, verified in CI). Windows: scripts are provided but not verified, so Windows is not supported in 1.0.0.
+- **Last validated:** 2026-12-04, fresh clone on macOS: `npm ci`, lint, type-check, 530/530 unit and web tests. CI on every pull request: database tests against PostgreSQL 17 + pgvector, and the full Docker Compose stack.
