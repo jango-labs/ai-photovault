@@ -6,6 +6,8 @@ updates:
     directory: "/"
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    ignore:
+      - { dependency-name: "postgres", update-types: ["version-update:semver-major"] }   # v4 deferred: needs non-UTC integration tests and a restore drill (see PR #18)
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
