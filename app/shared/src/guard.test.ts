@@ -20,7 +20,7 @@ describe('assertSafeLibraryRoot', () => {
   it('refuses filesystem root, home and bare volumes', () => {
     expect(() => assertSafeLibraryRoot('/')).toThrow(/broad/);
     expect(() => assertSafeLibraryRoot(os.homedir())).toThrow(/broad/);
-    expect(() => assertSafeLibraryRoot('/Volumes/Photography 1')).toThrow(/broad/);
+    expect(() => assertSafeLibraryRoot('/Volumes/External 1')).toThrow(/broad/);
   });
   it('accepts a tree of JPEGs', () => {
     const d = tmp();
